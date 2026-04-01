@@ -1,0 +1,132 @@
+SOURCE: FINTRAC-GUC | FINTRAC | "Guideline on the Characteristics of Unusual Transactions" (2021)
+URL: https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/indicators-indicateurs/msb_mltf-eng
+---
+Money laundering and terrorist financing indicators—Money services businesses
+Overview
+ML/TF indicators are potential red flags that could initiate suspicion or indicate that something may be unusual in the absence of a reasonable explanation. Red flags typically stem from one or more factual characteristics, behaviours, patterns or other contextual factors that identify irregularities related to financial transactions or attempted transactions. These often present inconsistencies with what is expected of your
+client
+based on what you know about them.
+The ML/TF indicators in this guidance were developed by FINTRAC through a three-year review of ML/TF cases, a review of high quality STRs, published literature by international organizations such as the Financial Action Task Force (FATF) and the Egmont Group, and consultation with reporting entity sectors. These ML/TF indicators do not cover every possible situation but were developed to provide you with a general understanding of what is or could be unusual or suspicious. On its own, a single ML/TF indicator may not appear suspicious. However, observing an ML/TF indicator could lead you to conduct an assessment of the transaction(s) to determine whether there are further
+facts
+, contextual elements or additional ML/TF indicators that assist in establishing reasonable grounds to suspect the commission or attempted commission of an ML/TF offence, which requires the submission of an STR.
+Criminal organizations often combine various methods in different ways in order to avoid the detection of ML/TF. If you detect unusual or suspicious behaviour or a transaction that prompts the need for an assessment, ML/TF indicators combined with facts and
+context
+can help you determine if there are
+reasonable grounds to suspect
+that the transaction is related to the commission or attempted commission of an ML/TF offence. These ML/TF indicators may also be used to explain or articulate the rationale for your reasonable grounds to suspect in the narrative portion of an STR, as they provide valuable information from a financial intelligence perspective.
+In  addition to the ML/TF indicators in this guidance, you are expected to use the
+National  Risk Assessment
+and
+risk  assessment guidance
+to inform your risk-based approach (see Related guidance).  You are also expected to use FINTRAC’s
+strategic intelligence
+which includes additional indicators, and
+guidance
+to  identify trends and typologies associated with specific threats and  vulnerabilities.
+Who is this guidance for
+Money services businesses
+In this guidance
+ML/TF indicators related to identifying the person or entity
+ML/TF indicators related to client  behaviour
+ML/TF indicators surrounding the financial transactions in relation to the person/entity profile
+ML/TF indicators related to products and services
+ML/TF indicators based on atypical transactional activity
+ML/TF indicators related to transactions structured below the reporting or identification requirements
+ML/TF indicators involving wire transfers (including electronic funds transfers)
+ML/TF indicators related to transactions that involve non-Canadian jurisdictions
+ML/TF indicators related to the use of other parties
+ML indicators related to bribery and corruption
+Indicators specifically related to TF
+ML/TF indicators specific to MSBs
+Related guidance
+Reporting suspicious transactions to FINTRAC
+Report  suspected sanctions evasion
+Reporting  listed person or entity property to FINTRAC
+Assessment  of money laundering and terrorist financing risks in Canada
+Compliance  program requirements
+Risk  assessment guidance
+Ongoing  monitoring requirements
+Politically  exposed persons and heads of international organizations guidance
+FINTRAC  assessment manual: The approach and methods used during examinations
+Important considerations
+One piece of the puzzle
+The ML/TF indicators in this guidance are not an exhaustive list of ML/TF indicators to support all suspicious scenarios. These ML/TF indic...[truncated]
+
+Reporting suspicious transactions to FINTRAC
+:
+FINTRAC's compliance guidance
+From:
+Financial Transactions and Reports Analysis Centre of Canada
+(FINTRAC)
+This guidance explains the requirement to report suspicious transactions to  FINTRAC.
+Note:
+Throughout this guidance, references to dollar amounts (such as $10,000)  are in Canadian dollars unless otherwise specified.
+All references to transactions should be read to include both
+attempted transactions
+and
+completed transactions
+.
+All references to the commission of a money laundering or terrorist  activity financing offence also include the
+attempted
+commission of a money laundering or terrorist activity financing  offence.
+The examples and scenarios in  this guidance are meant to help explain reporting requirements.
+The details used in these  examples and scenarios such as names of persons, names of entities, addresses,  phone numbers and email addresses are fictitious.
+In this guidance
+1. Who must comply
+2. What is a Suspicious Transaction Report
+3. What are reasonable grounds to  suspect
+4. When to submit a Suspicious  Transaction Report
+5. How to submit  a report to FINTRAC
+6.The form for reporting suspicious transactions
+7. Other requirements associated with  suspicious transactions
+8. Reporting subsequent suspicious  transactions
+9.  FINTRAC's expectations for completing a Suspicious Transaction Report
+10. Common Suspicious Transaction  Report deficiencies to avoid
+Annex A: Field instructions to  complete a Suspicious Transaction Report
+Annex B: Scenarios
+For assistance
+Related links
+Related acts and regulations
+Proceeds of Crime    (Money Laundering) and Terrorist Financing Act
+Proceeds of Crime    (Money Laundering) and Terrorist Financing Regulations
+Proceeds of Crime    (Money Laundering) and Terrorist Financing Suspicious Transaction Reporting Regulations
+Related guidance
+Compliance program    requirements
+Risk assessment    guidance
+Methods to verify the    identity of persons and entities
+Business relationship    requirements
+Ongoing monitoring    requirements
+Sector specific – Money    laundering and terrorist financing indicators
+Report suspected sanctions evasion
+Reporting terrorist    property to FINTRAC
+Reporting large cash    transactions to FINTRAC
+Reporting electronic funds transfers to FINTRAC
+Reporting large virtual    currency transactions to FINTRAC/CANAFE
+Reporting casino disbursements to FINTRAC
+Third party    determination requirements
+Sector specific-    Record keeping requirements
+Ministerial directives    and transaction restrictions
+Voluntary    self-declaration of non-compliance
+Related resources
+Methods to report to    FINTRAC
+FINTRAC interpretation    notices
+Policy interpretations    database
+Penalties for non-compliance
+Guidance glossary
+Related videos
+Video 1 – The importance of suspicious transaction reports
+Video 2 – Understanding reasonable grounds to suspect
+Video 3 – What to consider when submitting a suspicious transaction report
+Webinar recording – Sanctions evasion, property reporting and the fight against illegal fentanyl financing
+1. Who  must comply
+All
+reporting entities
+and their employees  must report suspicious transactions.
+If you are
+a person who is an  employee of a reporting entity
+and your employer is actively reporting  suspicious transactions, we do not require duplicate reporting. An employee is  only expected to report suspicious transactions to FINTRAC in the rare  instances where they believe that their employer has not submitted a Suspicious  Transaction Report as required by the Proceeds of Crime (Money Laundering) and  Terrorist Financing Act (the Act) and associated Regulations. To submit a Suspicious Transaction Report in this  scenario, the employee may use the
+paper report form as explained in section 4 below
+.
+A
+service  provider
+can submit and correct a Suspicious Transaction Report on your  behalf. However, as the reporting entity, you are ultimately responsible for  meeting the requirements under the A...[truncated]
