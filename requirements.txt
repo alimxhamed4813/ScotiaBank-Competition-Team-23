@@ -1,0 +1,27 @@
+# Python 3.11. Versions are the ones the final notebooks were run with.
+# scikit-learn must match for the pickled models in models_joblib/ to load.
+
+# Bad actor detection (bad_actor_detection.ipynb)
+pandas==3.0.2
+numpy==2.4.4
+scipy==1.17.1
+scikit-learn==1.8.0
+xgboost==3.2.0
+shap==0.51.0
+lime==0.2.0.1
+umap-learn==0.5.11
+matplotlib==3.10.8
+seaborn==0.13.2
+joblib==1.5.3
+
+# RAG explainability layer (rag_explainability.ipynb)
+openpyxl==3.1.5
+requests==2.33.1
+beautifulsoup4==4.14.3
+google-cloud-aiplatform==1.143.0
+google-cloud-storage==3.10.1
+google-genai==1.69.0
+
+# Notebook runtime
+jupyter==1.1.1
+ipykernel==7.2.0

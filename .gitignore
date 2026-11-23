@@ -1,2 +1,21 @@
+# Raw competition data (not redistributable): place the CSVs here locally
 data/
+
+# Intermediate files the notebooks write to the repo root when re-run
+/features.csv
+/*_accounts_cleaned.csv
+/model_output_*.csv
+/*_explanations.csv
+/*.joblib
+/*.jsonl
+
+# Python / Jupyter
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Editors / OS
+.idea/
+.vscode/
 .DS_Store
