@@ -2,9 +2,7 @@
 
 **Scotiabank Anti-Money Laundering ML Competition**
 
-An end-to-end anti-money-laundering system. It scores **61,410 bank customers** for money-laundering risk with unsupervised anomaly detection, then writes a **cited, regulator-grounded explanation** for every customer. Each explanation is produced by a retrieval-augmented LLM that runs vector search over AML regulatory guidance.
-
-> Anomaly detectors are good at saying *who* looks unusual and bad at saying *why* in terms a compliance analyst can act on. This project closes that gap. Every risk score comes with the SHAP features behind it, the passages from FINTRAC, FFIEC and Basel Committee guidance that describe matching red flags, and a document-and-page citation for each claim.
+2<sup>nd</sup> place winner of 2025-26 ScotiaBank x IMI BIGDataAIHUB Big Data and Artificial Intelligence Competition. An end-to-end anti-money-laundering system. It scores **61,410 bank customers** for money-laundering risk with unsupervised anomaly detection, then writes a **cited, regulator-grounded explanation** for every customer. Each explanation is produced by a retrieval-augmented LLM that runs vector search over AML regulatory guidance.
 
 <p align="center">
   <img src="docs/images/umap_individual.png" width="720" alt="UMAP projection of individual customers coloured by risk tier: Extremely High and High risk customers form a separate cluster">
@@ -17,31 +15,9 @@ An end-to-end anti-money-laundering system. It scores **61,410 bank customers** 
 
 The system has three parts. The detection model feeds the explainability layer; the Knowledge Library is the human-facing reference for the same AML domain knowledge.
 
-```mermaid
-flowchart LR
-    subgraph T1["① AML Knowledge Library (React GUI)"]
-        KB["7 typologies · 17 indicators<br/>22 feature mappings · 15 sources"]
-    end
-
-    subgraph T2["② Bad Actor Detection"]
-        RAW["7 transaction channels<br/>+ KYC (≈5.9M txns)"] --> FE["100+ engineered features<br/>(statistical, flow, KYC-ratio, STFT)"]
-        FE --> SEL["Correlation pruning →<br/>XGBoost + SHAP selection"]
-        SEL --> IF["Isolation Forests<br/>individual · business"]
-        IF --> RS["Risk score + tier<br/>per customer"]
-    end
-
-    subgraph T3["③ RAG Explainability Layer"]
-        PDF["AML reference PDFs<br/>(static/)"] --> VI["Vector index<br/>449 page-level chunks"]
-        SH["TreeSHAP<br/>top-5 drivers"] --> RET["Vector search<br/>per driver feature"]
-        VI --> RET
-        RET --> PR["Risk-tier-adapted<br/>prompt"]
-        PR --> LLM["Gemini 2.5 Flash-Lite<br/>(Vertex AI Batch)"]
-        LLM --> EX["≤2,000-char explanation<br/>cited by document + page"]
-    end
-
-    IF --> SH
-    RS --> PR
-```
+<p align="center">
+  <img src="docs/images/system_overview.svg" width="860" alt="System overview: transactions and KYC feed Bad Actor Detection, which passes risk scores and SHAP drivers to the RAG Explainability layer; the RAG layer retrieves excerpts from AML reference PDFs and produces an explanation cited by document and page. The AML Knowledge Library is a standalone GUI for analysts.">
+</p>
 
 | Part | What it does | Where |
 |---|---|---|
@@ -233,14 +209,3 @@ The RAG notebook only needs what's committed (`static/`, `selected_features/`, `
 **Knowledge Library (①).** `cd knowledge_library && npm ci && npm start`, then open http://localhost:3000.
 
 ---
-
-## Team 23
-
-| Contributor (GitHub) | Main areas |
-|---|---|
-| annydx | Feature engineering, detection model, ablation study, first SHAP explanation layer |
-| kaddou16 | AML Knowledge Library |
-| KojoAning | Isolation Forest pipeline and hyperparameter tuning |
-| alimxhamed4813 | RAG explainability pipeline, Gemini batch inference, repository |
-
-<sub>Built with scikit-learn, XGBoost, SHAP, LIME, UMAP, SciPy, sentence-transformers, pdfplumber, React, and Google Vertex AI (Gemini). The data is synthetic and provided by Scotiabank for the competition.</sub>
