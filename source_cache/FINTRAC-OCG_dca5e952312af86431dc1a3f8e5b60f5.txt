@@ -1,0 +1,89 @@
+SOURCE: FINTRAC-OCG | FINTRAC | "Indicators: The financing of domestic organized crime groups" (2023)
+URL: https://www.canada.ca/en/department-finance/programs/financial-sector-policy/updated-assessment-inherent-risks-money-laundering-terrorist-financing-canada.html
+---
+Updated Assessment of Inherent Risks of Money Laundering and Terrorist Financing in Canada
+Updated Assessment of Inherent Risks of Money Laundering and Terrorist Financing in Canada
+[
+PDF
+- 2.32
+MB
+]
+March 2023
+Table of Contents
+Executive Summary
+Forward Looking Plan
+Introduction
+Chapter 1: Risk Mitigation
+Chapter 2: Overview of the Methodology to Assess Inherent Money Laundering and Terrorist Financing Risks in Canada
+Chapter 3: Assessment of Money Laundering Threats
+Chapter 4: Assessment of Terrorist Financing Threats
+Chapter 5: Assessment of Inherent Money Laundering and Terrorist Financing Vulnerabilities
+Chapter 6: Results of the Assessment of Inherent Money Laundering and Terrorist Financing Risks
+Evolution of the Risk Landscape in Canada
+Next Steps
+Annex: Key Consequences of Money Laundering and Terrorist Financing
+Glossary
+List of Key Acronyms and Abbreviations
+Executive Summary
+Canada has a robust and comprehensive Anti-Money Laundering and Anti-Terrorist Financing (AML/ATF) Regime, which promotes the integrity of the financial system and the safety and security of Canadians. It supports combating transnational organized crime and is a key element of Canada’s counter-terrorism strategy.
+The Government of Canada first conducted an assessment to identify inherent money laundering and terrorist financing risks in Canada in 2015 when it published the
+Assessment of Inherent Risks of Money Laundering and Terrorist Financing in Canada
+Footnote
+1
+(the 2015 Report). Since 2015, the government has been monitoring and assessing new risks on a continual basis and developed internal analysis to ensure that its understanding of these risks remains current and up-to-date. In conjunction with this, various government partners and agencies such as the Financial Transactions and Reports Analysis Centre of Canada (FINTRAC), have also published strategic intelligence reports to promote the awareness of new emerging trends in risks by reporting entities and the public. This report consolidates the work conducted before the release of the 2015 report and between 2015 and 2020 to provide a systematic and comprehensive update of all the areas assessed in 2015 using a similar approach and methodology. Furthermore, it also extends Canada’s assessment to other new areas not assessed in 2015.
+It is important to note that this report provides an overview of the risks of money laundering and terrorist financing
+before
+the application of any mitigation measures. Those measures include a range of legislative, regulatory and operational actions that prevent, detect and disrupt money laundering and terrorist financing. Sectors confronted with higher inherent money laundering and terrorist financing risks assessed in this report typically also have strong mitigation measures in place to limit those risks. The report presents overall vulnerabilities and risks, such as for sectors or products as a whole. Risks and risk mitigation practices will vary, and so in practice, should be considered on a case-by-case basis. This report is a tool to support that assessment.
+Canada’s AML/ATF Regime provides a coordinated approach to mitigating the inherent risks identified in this assessment and in combating money laundering and terrorist financing more broadly. The AML/ATF Regime is operated by 13 federal Regime partners, which all contributed to the development of the report, coordinated by the Department of Finance Canada (Finance Canada). The inherent risks identified are being addressed through a strong regime that focuses on policy coordination, both domestically and internationally; the prevention and detection of money laundering and terrorist financing in Canada; disruption activities, including investigation and prosecution and the seizure of illicit assets; and the implementation of measures to continually enhance the AML/ATF Regime.
+This report provides critical risk information to the public and, in particular, to over 24,000 regulated entities across ...[truncated]
+
+Money laundering and terrorist financing indicators—Financial  entities
+Overview
+ML/TF indicators are potential red flags that could initiate suspicion or indicate that something may be unusual in the absence of a reasonable explanation. Red flags typically stem from one or more factual characteristics, behaviours, patterns or other contextual factors that identify irregularities related to financial transactions or attempted transactions. These often present inconsistencies with what is expected of your
+client
+based on what you know about them.
+The ML/TF indicators in this guidance were developed by FINTRAC through a three-year review of ML/TF cases, a review of high quality STRs, published literature by international organizations such as the Financial Action Task Force (FATF) and the Egmont Group, and consultation with reporting entity sectors. These ML/TF indicators do not cover every possible situation but were developed to provide you with a general understanding of what is or could be unusual or suspicious. On its own, a single ML/TF indicator may not appear suspicious. However, observing an ML/TF indicator could lead you to conduct an assessment of the transaction(s) to determine whether there are further
+facts
+, contextual elements or additional ML/TF indicators that assist in establishing reasonable grounds to suspect the commission or attempted commission of an ML/TF offence, which requires the submission of an STR.
+Criminal organizations often combine various methods in different ways in order to avoid the detection of ML/TF. If you detect unusual or suspicious behaviour or a transaction that prompts the need for an assessment, ML/TF indicators combined with facts and
+context
+can help you determine if there are
+reasonable grounds to suspect
+that the transaction is related to the commission or attempted commission of an ML/TF offence. These ML/TF indicators may also be used to explain or articulate the rationale for your reasonable grounds to suspect in the narrative portion of an STR, as they provide valuable information from a financial intelligence perspective.
+In  addition to the ML/TF indicators in this guidance, you are expected to use the
+National  Risk Assessment
+and
+risk  assessment guidance
+to inform your risk-based approach (see Related guidance).  You are also expected to use FINTRAC’s
+strategic intelligence
+which includes additional indicators, and
+guidance
+to  identify trends and typologies associated with specific threats and  vulnerabilities.
+Who is this guidance for
+Financial entities
+In this guidance
+ML/TF indicators  related to identifying the person or entity
+ML/TF indicators  related  to client behaviour
+ML/TF indicators  surrounding  the financial transactions in relation to the person/entity profile
+ML/TF indicators  related  to products and services
+ML/TF indicators  related to change in account activity
+ML/TF indicators  based on atypical transactional activity
+ML/TF indicators  related to transactions structured below the reporting or identification  requirements
+ML/TF indicators  involving  wire transfers (including electronic funds transfers)
+ML/TF indicators  related  to transactions that involve non-Canadian jurisdictions
+ML/TF indicators  related  to the use of other parties
+ML indicators related to bribery and corruption
+Indicators  specifically related to TF
+Related guidance
+Reporting suspicious transactions to FINTRAC
+Report  suspected sanctions evasion
+Reporting  listed person or entity property to FINTRAC
+Assessment  of money laundering and terrorist financing risks in Canada
+Compliance  program requirements
+Risk  assessment guidance
+Ongoing  monitoring requirements
+Politically  exposed persons and heads of international organizations guidance
+FINTRAC  assessment manual: The approach and methods used during examinations
+Important considerations
+One piece of the puzzle
+The ML/TF indicators  in this guidance are not an exhaustive list of ML/TF indicators to support all  suspicious s...[truncated]

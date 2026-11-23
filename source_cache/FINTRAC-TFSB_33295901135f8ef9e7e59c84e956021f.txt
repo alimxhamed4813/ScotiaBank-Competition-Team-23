@@ -1,0 +1,35 @@
+SOURCE: FINTRAC-TFSB | FINTRAC | "Terrorist Financing and Sanctions Bulletins" (2023)
+URL: https://fintrac-canafe.canada.ca/intel/bulletins/sanctions-eng
+---
+Special Bulletin on financial activity associated with suspected sanctions evasion
+Reference number: FINTRAC-2024-SB002
+June 2024
+Special Bulletin on financial activity associated with suspected sanctions evasion (PDF version, 344 kb)
+Under the
+Proceeds of Crime (Money Laundering) and Terrorist Financing Act
+(the Act), the Financial Transactions and Reports Analysis Centre of Canada (FINTRAC) produces strategic intelligence to provide analytical perspectives on the nature and scope of money laundering, terrorist activity financing, the financing of threats to the security of Canada, and sanctions evasion. This Special Bulletin provides background information relevant to Canada’s sanctions regime and aims to inform reporting entities on the characteristics of completed or attempted financial transactions related to suspected sanctions evasion to support their ability to meet expanded obligations under the Act, effective August 19, 2024.
+The contents of this Bulletin can be leveraged by reporting entities to identify and assess money laundering, terrorist activity financing, or sanctions evasion risks, apply controls and measures to mitigate these risks, and effectively detect and report suspicious transactions to FINTRAC.
+Recent sanctions-related changes to the Act and its associated Regulations
+Canada’s
+2023 Fall Economic Statement
+announced the government’s commitment to introduce legislative measures aimed at combatting sanctions evasion. These measures permit FINTRAC to use its expertise to develop intelligence products, and, where appropriate, disclose its findings to law enforcement partners in an effort to support law enforcement and the implementation of Canada’s sanctions regime. As of August 19, 2024, in addition to longstanding obligations to report transactions where there are reasonable grounds to suspect that they are related to money laundering and terrorist activity financing offences, reporting entities must report transactions suspected to be related to sanctions evasion to FINTRAC.
+Reporting entities also have other legal obligations under Canada's sanctions laws and associated regulations with respect to monitoring and reporting of relevant property ownership, export and import of goods and other activity in connection with sanctioned individuals and entities. Reporting entities are encouraged to take steps to know their obligations with respect to Canada’s sanctions regime and visit
+Global Affairs Canada’s website
+for more information, noting that sanctions are subject to change on short notice.
+Ministerial Directives
+Under Part 1.1 of the Proceeds of Crime (Money Laundering) and Terrorist Financing Act, the Minister of Finance may:
+Issue directives that require reporting entities to apply countermeasures to transactions coming from or going to designated foreign jurisdictions or entities; and
+Recommend the introduction of regulations to restrict reporting entities from entering into a financial transaction coming from or going to designated foreign jurisdictions or entities.
+These authorities allow the Minister of Finance to take steps to protect the integrity and reputation of Canada’s financial system from foreign jurisdictions and foreign entities that are considered to present high risks for facilitating money laundering, terrorist financing, sanctions  evasion or financing of threats to security of Canada. They include countermeasures for reporting entities that enhance or add to existing obligations.
+As of the issuance of this Special Bulletin, Ministerial Directives are currently in force with respect to three jurisdictions also subject to Canadian sanctions: the
+Democratic People’s Republic of Korea
+, the
+Islamic Republic of Iran
+and
+Russia
+.
+Consult FINTRAC’s website for more information on
+Ministerial Directives and transaction restrictions
+.
+Canada’s sanctions regime
+Sanctions have become an increasingly important element in Canada’s foreign policy toolkit and play a crucial role in helping main...[truncated]
