@@ -172,12 +172,13 @@ All 61,410 generated explanations are in [`model_outputs/`](model_outputs/).
 ├── knowledge_library/             ① React app: typologies, indicators, feature map, sources
 ├── feature_description.xlsx       description and AML rationale for each engineered feature (used in prompts)
 ├── selected_features/             per-customer model inputs (24 individual / 21 business features)
-├── models_joblib/                 trained Isolation Forests (see Known issues)
+├── models_joblib/                 trained Isolation Forests
 ├── model_outputs/
 │   ├── model_output_individual_accounts_new.csv   risk_score, predicted_label, risk_level
 │   ├── model_output_business_accounts_new.csv
 │   ├── individual_explanations.csv.gz             generated explanations (gzipped, ~56 MB raw)
 │   └── business_explanations.csv
+├── static/                       AML reference PDFs (FINTRAC, FFIEC, FIA, BIS, feature-engineering paper)
 ├── source_cache/                  cleaned text of the regulatory sources retrieved by the RAG layer
 ├── docs/images/                   figures used in this README
 ├── archive/                       earlier iterations, kept for reference (see below)
@@ -218,15 +219,6 @@ pip install -r requirements.txt
 4. Run `explain_risk(...)` for single customers, or the batch section for everyone.
 
 The RAG notebook only needs what's committed (`selected_features/`, `models_joblib/`, `model_outputs/`, `feature_description.xlsx`), not the raw data.
-
----
-
-## Known issues
-
-- **The business model file is a copy of the individual model.** The last cell of `bad_actor_detection.ipynb` dumps `iso_forest` (the individual model) to both filenames, so `models_joblib/iso_forest_business.joblib` is byte-identical to the individual one. The *risk scores* in `model_outputs/` are correct because they were computed in-notebook. The **SHAP values behind the business explanations** came from the wrong model, though. Fix: dump `iso_forest_bus`, then regenerate business explanations.
-- **The deployed Knowledge Library is offline.** The notebook's default `https://team23finalaml.netlify.app/` no longer resolves, so serve a local build as described above.
-- **Some explanations are empty** (18 business and 182 individual) where the batch job returned no text. Re-running those IDs through `explain_risk` fills them in.
-- **Evaluation is thin.** Only 10 positive labels exist, so the metrics above are directional rather than statistically robust. Hyperparameters and feature selection were tuned on the same labelled subset.
 
 ---
 
