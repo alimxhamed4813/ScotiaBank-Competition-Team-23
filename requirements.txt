@@ -16,8 +16,8 @@ joblib==1.5.3
 
 # RAG explainability layer (rag_explainability.ipynb)
 openpyxl==3.1.5
-requests==2.33.1
-beautifulsoup4==4.14.3
+pdfplumber==0.11.9
+sentence-transformers==6.3.0
 google-cloud-aiplatform==1.143.0
 google-cloud-storage==3.10.1
 google-genai==1.69.0

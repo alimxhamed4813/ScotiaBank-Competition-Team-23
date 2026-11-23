@@ -2,9 +2,9 @@
 
 **Scotiabank Anti-Money Laundering ML Competition**
 
-An end-to-end anti-money-laundering system. It scores **61,410 bank customers** for money-laundering risk with unsupervised anomaly detection, then writes a **cited, regulator-grounded explanation** for every customer. Each explanation is produced by a retrieval-augmented LLM over a hand-built AML knowledge base.
+An end-to-end anti-money-laundering system. It scores **61,410 bank customers** for money-laundering risk with unsupervised anomaly detection, then writes a **cited, regulator-grounded explanation** for every customer. Each explanation is produced by a retrieval-augmented LLM that runs vector search over AML regulatory guidance.
 
-> Anomaly detectors are good at saying *who* looks unusual and bad at saying *why* in terms a compliance analyst can act on. This project closes that gap. Every risk score comes with the SHAP features behind it, the FINTRAC/FATF red-flag indicators those features map to, the laundering typology they suggest, and the sources that back each claim.
+> Anomaly detectors are good at saying *who* looks unusual and bad at saying *why* in terms a compliance analyst can act on. This project closes that gap. Every risk score comes with the SHAP features behind it, the passages from FINTRAC, FFIEC and Basel Committee guidance that describe matching red flags, and a document-and-page citation for each claim.
 
 <p align="center">
   <img src="docs/images/umap_individual.png" width="720" alt="UMAP projection of individual customers coloured by risk tier: Extremely High and High risk customers form a separate cluster">
@@ -15,11 +15,11 @@ An end-to-end anti-money-laundering system. It scores **61,410 bank customers** 
 
 ## System overview
 
-The system has three parts that feed each other:
+The system has three parts. The detection model feeds the explainability layer; the Knowledge Library is the human-facing reference for the same AML domain knowledge.
 
 ```mermaid
 flowchart LR
-    subgraph T1["① AML Knowledge Library (React)"]
+    subgraph T1["① AML Knowledge Library (React GUI)"]
         KB["7 typologies · 17 indicators<br/>22 feature mappings · 15 sources"]
     end
 
@@ -31,22 +31,23 @@ flowchart LR
     end
 
     subgraph T3["③ RAG Explainability Layer"]
-        SH["TreeSHAP<br/>top-5 drivers"] --> RET["Retrieve indicators,<br/>typologies, source text"]
+        PDF["AML reference PDFs<br/>(static/)"] --> VI["Vector index<br/>449 page-level chunks"]
+        SH["TreeSHAP<br/>top-5 drivers"] --> RET["Vector search<br/>per driver feature"]
+        VI --> RET
         RET --> PR["Risk-tier-adapted<br/>prompt"]
         PR --> LLM["Gemini 2.5 Flash-Lite<br/>(Vertex AI Batch)"]
-        LLM --> EX["≤2,000-char cited<br/>explanation"]
+        LLM --> EX["≤2,000-char explanation<br/>cited by document + page"]
     end
 
     IF --> SH
     RS --> PR
-    KB -- "feature → indicator / typology index" --> RET
 ```
 
 | Part | What it does | Where |
 |---|---|---|
-| **① Knowledge Library** | Turns AML regulation and literature into structured, machine-readable knowledge. Each indicator has a detection rule, a threshold, the model feature that measures it, and its citations. | [`knowledge_library/`](knowledge_library/) |
+| **① Knowledge Library** | An interactive reference that turns AML regulation and literature into structured knowledge. Each indicator has a detection rule, a threshold, the model feature that measures it, and its citations. | [`knowledge_library/`](knowledge_library/) |
 | **② Bad Actor Detection** | Feature engineering over seven payment channels plus KYC, then separate Isolation Forests for individuals and small businesses. Outputs a 0–1 risk score and a four-level risk tier. | [`bad_actor_detection.ipynb`](bad_actor_detection.ipynb) |
-| **③ RAG Explainability** | For each customer: SHAP → retrieval from the Knowledge Library → grounded prompt → Gemini. Run as a batch job over all 61,410 customers. | [`rag_explainability.ipynb`](rag_explainability.ipynb) |
+| **③ RAG Explainability** | For each customer: SHAP → vector search over the AML reference PDFs → grounded prompt → Gemini. Run as a batch job over all 61,410 customers. | [`rag_explainability.ipynb`](rag_explainability.ipynb) |
 
 ---
 
@@ -67,7 +68,7 @@ ttl_volume_to_income  →  IND-12 Volume inconsistent with occupation   →  TYP
 - **15 sources**: FINTRAC guidance, FATF risk-based-approach and wire guidance, FinCEN SAR / structuring advisories, the PCMLTFA, and four peer-reviewed papers
 - Separate user guides for modelling experts, AML investigators, and compliance/audit
 
-The library is also the RAG layer's retrieval corpus. Every claim in a generated explanation traces back to an indicator ID, a typology ID, and a source ID in this app. See [`knowledge_library/README.md`](knowledge_library/README.md) to run it.
+Investigators can start from a typology and drill down to its red flags and regulatory basis. Modellers can trace any engineered feature to the indicator it operationalises. See [`knowledge_library/README.md`](knowledge_library/README.md) to run it.
 
 ---
 
@@ -141,25 +142,36 @@ The notebook also covers per-customer **SHAP waterfall** and **LIME** explanatio
 `explain_risk(customer_id)` takes a customer ID and returns a cited justification of that customer's risk score:
 
 1. **Attribution:** TreeSHAP on the customer's Isolation Forest gives the **top-5 features** by |SHAP|. A negative SHAP value pushes the customer toward *anomalous*.
-2. **Retrieval:** the knowledge base is parsed from the Knowledge Library's production JS bundle into two indexes, `feature → indicators` and `feature → typologies`. Results are filtered by customer type (individual or business). The cited sources are fetched, cleaned with BeautifulSoup, and cached in [`source_cache/`](source_cache/).
-3. **Prompt construction:** tier-specific instructions plus a context block that holds the feature descriptions and AML rationale from [`feature_description.xlsx`](feature_description.xlsx), the triggered indicators with their rules and thresholds, the candidate typologies, and source excerpts. The source budget scales with risk (500 / 1,000 / 1,500 chars per source), so high-risk cases get the deepest grounding.
-4. **Generation:** Gemini Flash-Lite via Vertex AI at `temperature=0.2` and 600 max tokens, with a hard 2,000-character cap that truncates at a sentence boundary.
-5. **Batching:** prompts for all customers are built locally (SHAP is the CPU-bound step), written as JSONL, and submitted as two **Vertex AI Batch Prediction** jobs (8,311 business and 53,099 individual). The results are parsed back into CSVs.
+2. **Knowledge base:** every PDF in [`static/`](static/) is extracted page by page with pdfplumber and split into ~1,000-character overlapping chunks that never cross a page boundary, so each excerpt has an exact page to cite. The chunks are embedded locally with [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5) and held in an in-memory cosine-similarity index: 449 chunks from 124 pages.
 
-**Example output** (business customer, risk score 0.72, *Extremely High*):
+   | Document | Chunks |
+   |---|---|
+   | FINTRAC: ML/TF indicators for financial entities | 51 |
+   | FFIEC BSA/AML Manual: money laundering and terrorist financing red flags | 31 |
+   | FIA red flag indicators by sector | 19 |
+   | Basel Committee (BIS): sound management of ML/TF risks | 282 |
+   | Feature engineering for transaction anomalies | 66 |
 
-> Customer SYNID0200821735 has been flagged by the Isolation Forest model with a risk score of 0.7207, indicating a high probability of illicit financial activity.
->
-> **Key Feature Drivers (SHAP Analysis):** The anomaly is primarily driven by `ttl_volume_to_sales` (-5.9237) and `trans_count_to_sales` (-5.5761), indicating that transaction volumes and frequencies are mathematically inconsistent with the customer's stated financial capacity. […] `disc_time` (-3.6113) and `activity_density` (-0.9335) highlight abrupt, non-rhythmic behavioral shifts characteristic of scripted layering or account takeover (TFFEAT2023, UNSUP2022).
->
-> **Triggered AML Indicators:**
-> - **[IND-10] Minimal economic retention:** The account exhibits near-zero net flow, where total inbound volume is immediately offset by outbound transfers. This lack of net accumulation is a hallmark of conduit accounts used by organized crime (FINTRAC-OCG, FATF-OCG).
-> - **[IND-08] High temporal discontinuity:** […]
->
-> **Money Laundering Typologies:**
-> - **[TYP-05] Business Revenue Mismatch:** The transaction flows significantly exceed expected industry revenue, suggesting the entity is a front for co-mingling illicit proceeds (FINTRAC-OCG, FATF-RBA, SCORE2021). […]
+3. **Retrieval:** each of the customer's top SHAP features becomes a query built from its description and AML rationale in [`feature_description.xlsx`](feature_description.xlsx). The hits are merged, de-duplicated and ranked, with at most 2 excerpts per document so several sources stay in play. The model has only 45 distinct features, so per-feature results are cached and the 61k-customer batch adds almost no retrieval cost. Adding a PDF to `static/` extends the knowledge base.
+4. **Prompt construction:** tier-specific instructions, the SHAP signals with their feature descriptions and AML rationale, and the retrieved excerpts, each labelled with its document and page. Higher-risk tiers get more excerpts (2 / 3 / 5 / 6 for Low / Medium / High / Extremely High). The model must cite every finding as *(Document, p. N)* and may only cite excerpts it was given.
+5. **Generation:** Gemini Flash-Lite via Vertex AI at `temperature=0.2` and 600 max tokens, with a hard 2,000-character cap that truncates at a sentence boundary.
+6. **Batching:** prompts for all customers are built locally (SHAP is the CPU-bound step), written as JSONL, and submitted as two **Vertex AI Batch Prediction** jobs (8,311 business and 53,099 individual). The results are parsed back into CSVs.
 
-All 61,410 generated explanations are in [`model_outputs/`](model_outputs/).
+**Example retrieval** (business customer `SYNID0200821735`, risk score 0.72, *Extremely High*):
+
+```
+Top SHAP drivers: ttl_volume_to_sales, total_outbound_amount, disc_time, trans_count_to_sales, velocity_variance_7day
+
+score  excerpt                                                                    retrieved for
+0.752  Feature Engineering for TransactionAnomalies, p. 7                         trans_count_to_sales, velocity_variance_7day
+0.750  Feature Engineering for TransactionAnomalies, p. 8                         trans_count_to_sales, velocity_variance_7day
+0.694  Sound management of risks related to money laundering … terrorism, p. 13   ttl_volume_to_sales
+0.689  FIA Red Flag Indicators, p. 6                                              total_outbound_amount
+0.687  FINTRACT ML Indicators, p. 10                                              total_outbound_amount
+0.686  FINTRACT ML Indicators, p. 6                                               total_outbound_amount
+```
+
+The explanations in [`model_outputs/`](model_outputs/) are from the competition-submission run. Re-run the batch section of the notebook to regenerate them with this retrieval layer.
 
 ---
 
@@ -169,8 +181,9 @@ All 61,410 generated explanations are in [`model_outputs/`](model_outputs/).
 .
 ├── bad_actor_detection.ipynb      ② feature engineering, selection, Isolation Forests, SHAP/LIME/UMAP, ablation
 ├── rag_explainability.ipynb       ③ SHAP → retrieval → prompt → Gemini, single-customer and batch
-├── knowledge_library/             ① React app: typologies, indicators, feature map, sources
-├── feature_description.xlsx       description and AML rationale for each engineered feature (used in prompts)
+├── knowledge_library/             ① React GUI: typologies, indicators, feature map, sources
+├── static/                        AML reference PDFs: the RAG layer's vector-search corpus
+├── feature_description.xlsx       description and AML rationale for each engineered feature (retrieval queries + prompts)
 ├── selected_features/             per-customer model inputs (24 individual / 21 business features)
 ├── models_joblib/                 trained Isolation Forests
 ├── model_outputs/
@@ -178,8 +191,6 @@ All 61,410 generated explanations are in [`model_outputs/`](model_outputs/).
 │   ├── model_output_business_accounts_new.csv
 │   ├── individual_explanations.csv.gz             generated explanations (gzipped, ~56 MB raw)
 │   └── business_explanations.csv
-├── static/                       AML reference PDFs (FINTRAC, FFIEC, FIA, BIS, feature-engineering paper)
-├── source_cache/                  cleaned text of the regulatory sources retrieved by the RAG layer
 ├── docs/images/                   figures used in this README
 ├── archive/                       earlier iterations, kept for reference (see below)
 └── requirements.txt
@@ -211,14 +222,15 @@ pip install -r requirements.txt
 
 **Detection (②).** Put the competition CSVs in `data/`: `abm`, `card`, `cheque`, `eft`, `emt`, `wire`, `westernunion`, `kyc_individual`, `kyc_smallbusiness`, and `labels`. That folder is git-ignored because the data isn't redistributable. Then run `bad_actor_detection.ipynb`.
 
-**Explainability (③).** Needs Node.js (to parse the knowledge-base bundle) and a GCP project with Vertex AI enabled.
+**Explainability (③).** SHAP, the vector index, retrieval and prompt building all run locally. The first run downloads the ~130 MB embedding model from Hugging Face. Only generation needs a GCP project with Vertex AI enabled:
 
-1. Serve a production build of the Knowledge Library: `cd knowledge_library && npm ci && npm run build && npx serve -s build -l 3000`
-2. Authenticate: `gcloud auth application-default login`
-3. In `rag_explainability.ipynb`, set `PROJECT_ID`, `LOCATION`, `GCS_BUCKET`, and `GCS_PREFIX`, and point `extract_knowledge_base_from_app` at `http://localhost:3000/`.
-4. Run `explain_risk(...)` for single customers, or the batch section for everyone.
+1. Authenticate: `gcloud auth application-default login`
+2. In `rag_explainability.ipynb`, set `PROJECT_ID`, `LOCATION`, `GCS_BUCKET` and `GCS_PREFIX`.
+3. Run `explain_risk(...)` for single customers, or the batch section for everyone.
 
-The RAG notebook only needs what's committed (`selected_features/`, `models_joblib/`, `model_outputs/`, `feature_description.xlsx`), not the raw data.
+The RAG notebook only needs what's committed (`static/`, `selected_features/`, `models_joblib/`, `model_outputs/`, `feature_description.xlsx`), not the raw data.
+
+**Knowledge Library (①).** `cd knowledge_library && npm ci && npm start`, then open http://localhost:3000.
 
 ---
 
@@ -227,8 +239,8 @@ The RAG notebook only needs what's committed (`selected_features/`, `models_jobl
 | Contributor (GitHub) | Main areas |
 |---|---|
 | annydx | Feature engineering, detection model, ablation study, first SHAP explanation layer |
-| kaddou16 | AML Knowledge Library and its link into the RAG pipeline |
+| kaddou16 | AML Knowledge Library |
 | KojoAning | Isolation Forest pipeline and hyperparameter tuning |
 | alimxhamed4813 | RAG explainability pipeline, Gemini batch inference, repository |
 
-<sub>Built with scikit-learn, XGBoost, SHAP, LIME, UMAP, SciPy, React, and Google Vertex AI (Gemini). The data is synthetic and provided by Scotiabank for the competition.</sub>
+<sub>Built with scikit-learn, XGBoost, SHAP, LIME, UMAP, SciPy, sentence-transformers, pdfplumber, React, and Google Vertex AI (Gemini). The data is synthetic and provided by Scotiabank for the competition.</sub>

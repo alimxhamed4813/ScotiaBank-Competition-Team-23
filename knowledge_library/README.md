@@ -1,6 +1,6 @@
 # AML Knowledge Library
 
-Part 1 of the Team 23 AML system: a single-page React app that catalogs the domain knowledge behind the detection model. The RAG explainability layer also uses it as its **retrieval corpus**.
+Part 1 of the Team 23 AML system: a single-page React GUI that catalogs the domain knowledge behind the detection model. Investigators, modellers and compliance reviewers use it to trace each model feature to the red flag it measures and the regulation behind it.
 
 | Tab | Contents |
 |---|---|
@@ -21,12 +21,3 @@ npm test             # smoke test
 npm run build        # production build in build/
 ```
 
-## Using it as the RAG knowledge base
-
-`rag_explainability.ipynb` builds its knowledge base by fetching the app's HTML, finding the production bundle `static/js/main.<hash>.js`, and parsing the data constants out of it with Node. The bundle has to be a **production build**, because the dev server's `bundle.js` doesn't match the notebook's regex. To serve one locally:
-
-```bash
-npm run build && npx serve -s build -l 3000
-```
-
-Then call `extract_knowledge_base_from_app(url="http://localhost:3000/")` in the notebook. Its default URL, `https://team23finalaml.netlify.app/`, was the competition deployment and is no longer online.
