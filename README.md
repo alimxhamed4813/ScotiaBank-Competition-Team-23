@@ -206,6 +206,6 @@ pip install -r requirements.txt
 
 The RAG notebook only needs what's committed (`static/`, `selected_features/`, `models_joblib/`, `model_outputs/`, `feature_description.xlsx`), not the raw data.
 
-**Knowledge Library (①).** `cd knowledge_library && npm ci && npm start`, then open http://localhost:3000.
+**Knowledge Library (①).** `cd knowledge_library && npm ci && npm start`, then open http://localhost:3000 :)
 
 ---
