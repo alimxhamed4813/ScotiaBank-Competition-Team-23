@@ -2,7 +2,7 @@
 
 **Scotiabank Anti-Money Laundering ML Competition**
 
-2<sup>nd</sup> place winner of 2026 ScotiaBank x IMI BIGDataAIHUB Big Data and Artificial Intelligence Competition. An end-to-end anti-money-laundering system. It scores **61,410 bank customers** for money-laundering risk with unsupervised anomaly detection, then writes a **cited, regulator-grounded explanation** for every customer. Each explanation is produced by a retrieval-augmented LLM that runs vector search over AML regulatory guidance.
+2<sup>nd</sup> place winner of [2026 ScotiaBank x IMI BIGDataAIHUB Big Data and Artificial Intelligence Competition](https://www.utm.utoronto.ca/bigdataaihub/events/2026-2027-imi-bigdataaihub-big-data-and-artificial-intelligence-competition). An end-to-end anti-money-laundering system. It scores **61,410 bank customers** for money-laundering risk with unsupervised anomaly detection, then writes a **cited, regulator-grounded explanation** for every customer. Each explanation is produced by a retrieval-augmented LLM that runs vector search over AML regulatory guidance.
 
 <p align="center">
   <img src="docs/images/umap_individual.png" width="720" alt="UMAP projection of individual customers coloured by risk tier: Extremely High and High risk customers form a separate cluster">
